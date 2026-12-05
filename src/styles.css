@@ -421,7 +421,7 @@ h1 {
 }
 
 .location-section h2,
-.what-we-do h2,
+.overview h2,
 .team-section h2,
 .interlocutors-section h2,
 .contact-section h2 {
@@ -570,93 +570,6 @@ h1 {
 .essay-figure .cap-alt {
   display: block;
   color: #9a9a9a;
-}
-
-.what-we-do {
-  width: calc(100% + clamp(44px, 10vw, 128px));
-  margin: clamp(22px, 3vw, 34px) calc(clamp(22px, 5vw, 64px) * -1) 0;
-  padding: clamp(22px, 3vw, 34px) clamp(22px, 5vw, 64px) 0;
-  border-top: 2px solid #050505;
-}
-
-.essay .what-we-do-intro {
-  max-width: none;
-  margin: 0 0 clamp(36px, 7vh, 72px);
-}
-
-.what-we-do-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: clamp(20px, 3vw, 42px);
-  row-gap: 6px;
-  align-items: start;
-  margin: 0 0 clamp(20px, 4vh, 42px);
-}
-
-.what-we-do-copy {
-  display: contents;
-  max-width: none;
-}
-
-.what-we-do-copy h3 {
-  margin: 0 0 14px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(21px, 1.8vw, 30px);
-  line-height: 1.08;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: #111111;
-}
-
-.essay .what-we-do-copy p {
-  max-width: none;
-  margin-top: 0;
-  margin-right: 0;
-  margin-bottom: clamp(8px, 1.4vh, 14px);
-  margin-left: 0;
-}
-
-.essay .what-we-do-copy p:not(.section-label) {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.section-label,
-.section-time {
-  font-family: "IBM Plex Mono", "Courier New", monospace;
-  font-size: 12px;
-  line-height: 1.4;
-  color: #6a6a6a;
-}
-
-.section-label {
-  grid-column: 1;
-  grid-row: 1;
-  margin: 0;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.section-time {
-  margin-top: 18px;
-}
-
-.section-image {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: start;
-  aspect-ratio: 16 / 10;
-  margin: 0;
-  overflow: hidden;
-}
-
-.section-image img,
-.section-image video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: 0;
 }
 
 /* plain-text hyperlinks: underline only, no colour change */
@@ -1133,19 +1046,364 @@ h1 {
     height: 34px;
   }
 
-  .what-we-do-item {
-    grid-template-columns: 1fr;
-  }
+}
 
-  .essay .what-we-do-copy p:not(.section-label) {
-    grid-row: 2;
-  }
+/* =====================================================================
+   Layout clean-up (Dec 2026): one content width, even section rhythm
+   ===================================================================== */
+:root {
+  --page-pad: clamp(22px, 5vw, 64px);
+  --content-max: 1120px;
+  /* side padding that centres content at --content-max on wide screens */
+  --content-inset: max(var(--page-pad), calc((100vw - var(--content-max)) / 2));
+  --section-space: clamp(48px, 6vw, 88px);
+  --title-pad: clamp(22px, 2.6vw, 32px);
+  --title-gap: clamp(22px, 2.6vw, 36px);
+}
 
+/* full-bleed sections with a top rule; content sits in the centred column */
+.location-section,
+.overview,
+.team-section,
+.interlocutors-section,
+.contact-section,
+.project-footer {
+  width: calc(100% + 2 * var(--page-pad));
+  margin: var(--section-space) calc(var(--page-pad) * -1) 0;
+  padding: var(--title-pad) var(--content-inset) 0;
+}
+
+.team-section,
+.interlocutors-section,
+.contact-section {
+  padding-bottom: 0;
+}
+
+.project-footer {
+  margin-bottom: 0;
+  padding-bottom: var(--title-pad);
+}
+
+/* every section title: same size, same space above and below */
+.location-section h2,
+.overview h2,
+.team-section h2,
+.interlocutors-section h2,
+.contact-section h2 {
+  margin: 0 0 var(--title-gap);
+  line-height: 1;
+}
+
+.essay > .essay-lead {
+  max-width: var(--content-max);
+  padding: 0;
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.4;
+}
+
+/* the location map sits directly under its title, in the content column */
+.essay-figure.map-figure {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.intro-video {
+  margin-top: var(--section-space);
+  margin-bottom: 0;
+}
+
+/* ---- Overview: text and image side by side, narrower than the page ---- */
+.overview-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  column-gap: clamp(24px, 3.4vw, 48px);
+  align-items: start;
+  margin: 0 0 clamp(48px, 6vw, 80px);
+}
+
+.overview-item:last-child {
+  margin-bottom: 0;
+}
+
+.overview-copy {
+  min-width: 0;
+}
+
+.essay .overview-copy p {
+  max-width: none;
+  margin: 0 0 14px;
+}
+
+.essay .overview-copy p.section-label {
+  margin: 0 0 10px;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #6a6a6a;
+}
+
+.overview-copy h3 {
+  margin: 0 0 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(21px, 1.7vw, 26px);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #111111;
+}
+
+.essay .overview-copy p:not(.section-label):not(.section-source) {
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.55;
+}
+
+.essay .overview-copy p.section-source {
+  margin-top: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #8a8a86;
+}
+
+/* ---- Section images: caption on hover, click to enlarge ---- */
+.section-image {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+
+.image-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.image-open:focus-visible {
+  outline: 2px solid #1a8a4e;
+  outline-offset: 3px;
+}
+
+.section-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* diagrams keep their whole frame so labels are not cropped */
+.section-image.is-diagram img {
+  object-fit: contain;
+}
+
+.section-image figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 16px 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 100%);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.section-image:hover figcaption,
+.section-image:focus-within figcaption {
+  opacity: 1;
+  transform: none;
+}
+
+.section-image:hover img {
+  transform: scale(1.02);
+}
+
+.section-image.is-diagram:hover img {
+  transform: none;
+}
+
+/* touch screens cannot hover: show the caption under the image instead */
+@media (hover: none) {
   .section-image {
-    grid-column: 1;
-    grid-row: 3;
-    align-self: start;
-    height: auto;
-    margin-top: 6px;
+    aspect-ratio: auto;
+    overflow: visible;
+    background: none;
+  }
+
+  .image-open {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0d0d0d;
+  }
+
+  .section-image figcaption {
+    position: static;
+    padding: 10px 0 0;
+    color: #6a6a6a;
+    background: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Lightbox ---- */
+.lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(8, 8, 8, 0.94);
+  color: #f2f2ee;
+}
+
+.lightbox::backdrop {
+  background: rgba(8, 8, 8, 0.94);
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: min(1600px, 92vw);
+  margin: 0;
+}
+
+.lightbox-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 170px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-figure figcaption {
+  max-width: 760px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+  color: rgba(242, 242, 238, 0.86);
+}
+
+.lightbox-btn {
+  position: absolute;
+  appearance: none;
+  border: 0;
+  padding: 10px 14px;
+  background: none;
+  color: rgba(242, 242, 238, 0.8);
+  font: 400 28px/1 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.lightbox-btn:hover,
+.lightbox-btn:focus-visible {
+  color: #ffffff;
+}
+
+.lightbox-btn:focus-visible {
+  outline: 2px solid #1a8a4e;
+}
+
+.lightbox-close {
+  top: 14px;
+  right: 18px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 36px;
+}
+
+.lightbox-prev {
+  left: 10px;
+}
+
+.lightbox-next {
+  right: 10px;
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+/* ---- Interlocutors: even spacing around the slashes ---- */
+.interlocutors-list {
+  column-gap: 0;
+}
+
+/* flex items drop the stray whitespace around each name */
+.interlocutors-list li {
+  display: flex;
+}
+
+.interlocutors-list li:not(:last-child)::after {
+  content: "/";
+  margin: 0 0.32em;
+}
+
+/* ---- Contact: same scale as the essay lead, not a headline ---- */
+.contact-grid p,
+.contact-grid a {
+  font-size: clamp(19px, 1.7vw, 26px);
+  line-height: 1.3;
+}
+
+/* ---- Small screens ---- */
+@media (max-width: 720px) {
+  .location-section,
+  .overview,
+  .team-section,
+  .interlocutors-section,
+  .contact-section,
+  .project-footer {
+    width: calc(100% + 44px);
+    margin-left: -22px;
+    margin-right: -22px;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .project-footer {
+    padding-bottom: 24px;
+  }
+
+  .overview-item {
+    grid-template-columns: 1fr;
+    row-gap: 18px;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: 12px;
+    transform: none;
   }
 }
